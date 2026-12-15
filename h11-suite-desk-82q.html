@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Management Desk | Hotel 11 Resort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- INSTANT ACCESS GUARD: Blocks page render if not logged in -->
+  <script>
+    (function () {
+      const LOGIN_URL = 'h11-key-94x.html';
+      function sha256(str) {
+        const ascii = Array.from(new TextEncoder().encode(str), b => String.fromCharCode(b)).join('');
+        function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+        const maxWord = Math.pow(2, 32);
+        let i, j, result = '';
+        const words = [];
+        const asciiBitLength = ascii.length * 8;
+        let hash = sha256.h = sha256.h || [];
+        const k = sha256.k = sha256.k || [];
+        let primeCounter = k.length;
+        const isComposite = {};
+        for (let c = 2; primeCounter < 64; c++) {
+          if (!isComposite[c]) {
+            for (i = 0; i < 313; i += c) isComposite[i] = c;
+            hash[primeCounter] = (Math.pow(c, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+          }
+        }
+        let msg = ascii + '\x80';
+        while (msg.length % 64 - 56) msg += '\x00';
+        for (i = 0; i < msg.length; i++) {
+          j = msg.charCodeAt(i);
+          words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = ((asciiBitLength / maxWord) | 0);
+        words[words.length] = asciiBitLength;
+        for (j = 0; j < words.length;) {
+          const w = words.slice(j, j += 16);
+          const oldHash = hash;
+          hash = hash.slice(0, 8);
+          for (i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7]
+              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+          for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (i = 0; i < 8; i++) {
+          for (j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+      window.__h11Sha256 = sha256;
+
+      try {
+        const raw = sessionStorage.getItem('h11_owner_session');
+        if (!raw) return window.location.replace(LOGIN_URL);
+        const s = JSON.parse(raw);
+        if (!s || s.sig !== sha256(s.nonce + '::H11_OWNER_OK') || s.exp < Date.now()) {
+          sessionStorage.removeItem('h11_owner_session');
+          return window.location.replace(LOGIN_URL);
+        }
+        window.__h11Owner = s.owner || 'Owner';
+        document.documentElement.classList.add('auth-ok');
+      } catch (_) {
+        sessionStorage.removeItem('h11_owner_session');
+        window.location.replace(LOGIN_URL);
+      }
+    })();
+  </script>
+
+  <style>
+    html:not(.auth-ok) body { display: none !important; }
+
+    :root {
+      --bg: #FAF8F4;
+      --sand: #F4EFE6;
+      --card: #FFFFFF;
+      --gold: #B89668;
+      --gold-dark: #9B7B4F;
+      --gold-soft: rgba(184, 150, 104, 0.14);
+      --text: #1E1C1A;
+      --muted: #656058;
+      --border: #E8E1D5;
+      --green: #238636;
+      --green-bg: rgba(35, 134, 54, 0.12);
+      --red: #C0392B;
+      --red-bg: rgba(192, 57, 43, 0.12);
+      --amber: #B9770E;
+      --amber-bg: rgba(185, 119, 14, 0.14);
+      --blue: #1F618D;
+      --blue-bg: rgba(31, 97, 141, 0.12);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #1E1C1A;
+      color: #FAF8F4;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-right: 1px solid rgba(184, 150, 104, 0.25);
+    }
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .side-brand img {
+      height: 46px;
+      width: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .side-fallback {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      display: none;
+      place-items: center;
+      font-family: var(--serif);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .side-brand strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: #FAF8F4;
+    }
+    .side-brand span {
+      font-size: 0.74rem;
+      color: #D9B682;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .side-nav {
+      display: grid;
+      gap: 8px;
+    }
+    .side-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(250, 248, 244, 0.78);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .side-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+    .side-btn.active {
+      background: linear-gradient(135deg, rgba(184, 150, 104, 0.28), rgba(155, 123, 79, 0.18));
+      border-color: rgba(184, 150, 104, 0.45);
+      color: #FAF8F4;
+      font-weight: 600;
+    }
+
+    .side-foot {
+      margin-top: auto;
+      display: grid;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .side-link {
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2C69B;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn-logout {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 57, 43, 0.55);
+      background: rgba(192, 57, 43, 0.16);
+      color: #FADBD8;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: var(--red); color: #fff; }
+
+    /* Main Content */
+    .main {
+      padding: 32px 36px;
+      overflow-y: auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+    }
+    .topbar p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .dot-live {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 22px rgba(30, 28, 26, 0.04);
+    }
+    .stat-card span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .stat-card strong {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      color: var(--text);
+    }
+
+    /* Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeUp 0.35s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(30, 28, 26, 0.04);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card-head h2 {
+      font-family: var(--serif);
+      font-size: 1.38rem;
+    }
+
+    /* Rooms 101-109 Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .room-box {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #FCFBF8;
+      display: grid;
+      gap: 10px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .room-box:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .room-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .room-num {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-Available { background: var(--green-bg); color: var(--green); }
+    .badge-Occupied  { background: var(--red-bg); color: var(--red); }
+    .badge-Cleaning  { background: var(--amber-bg); color: var(--amber); }
+    .badge-Reserved  { background: var(--blue-bg); color: var(--blue); }
+
+    .room-box select,
+    .room-box input,
+    .form-grid input,
+    .form-grid select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+    .room-box select:focus,
+    .room-box input:focus,
+    .form-grid input:focus,
+    .form-grid select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+    .btn-danger { background: var(--red-bg); color: var(--red); border-color: rgba(192, 57, 43, 0.25); }
+
+    /* Bookings Form & Table */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--sand);
+    }
+
+    /* Hash Output Box */
+    .hash-out {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #1E1C1A;
+      color: #E2C69B;
+      font-family: monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { padding: 20px; }
+      .main { padding: 22px 18px; }
+      .rooms-grid, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <img
+          src="./images/logo.jpeg"
+          alt="Hotel 11"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <span class="side-fallback">11</span>
+        <div>
+          <strong>Hotel 11 Resort</strong>
+          <span>Owner Desk</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="side-btn active" data-tab="rooms">🏨 Rooms (101 – 109)</button>
+        <button class="side-btn" data-tab="bookings">📋 Bookings &amp; Guests</button>
+        <button class="side-btn" data-tab="notes">🍽 Kitchen &amp; Bar Notes</button>
+        <button class="side-btn" data-tab="security">🔒 Owner Security</button>
+      </nav>
+
+      <div class="side-foot">
+        <a href="index.html" class="side-link">View Public Website →</a>
+        <button class="btn-logout" id="logoutBtn">Lock &amp; Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Hotel 11 Control Desk</h1>
+          <p>Near Ramditta Chowk, Mansa • 24-Hour Management Console</p>
+        </div>
+        <div class="session-pill">
+          <span class="dot-live"></span>
+          <span id="ownerBadge">Signed in</span> • Auto-lock: <span id="idleTimer">15:00</span>
+        </div>
+      </header>
+
+      <!-- Live Summary Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Available Rooms</span>
+          <strong id="statAvailable">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Occupied Rooms</span>
+          <strong id="statOccupied">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Active Bookings</span>
+          <strong id="statBookings">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Occupied Room Value</span>
+          <strong id="statRevenue">₹0</strong>
+        </div>
+      </section>
+
+      <!-- TAB 1: ROOMS 101–109 -->
+      <section class="tab-panel active" id="tab-rooms">
+        <div class="card">
+          <div class="card-head">
+            <h2>AC Rooms Directory (101 – 109)</h2>
+            <button class="btn btn-outline btn-sm" id="resetRoomsBtn">Mark All Available</button>
+          </div>
+          <div class="rooms-grid" id="roomsGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BOOKINGS -->
+      <section class="tab-panel" id="tab-bookings">
+        <div class="card">
+          <div class="card-head">
+            <h2>Add New Booking / Walk-In</h2>
+          </div>
+          <form id="bookingForm">
+            <div class="form-grid">
+              <input type="text" id="bName" placeholder="Guest Full Name" required />
+              <input type="tel" id="bPhone" placeholder="Phone (+91 ...)" required />
+              <select id="bRoom">
+                <option value="101">Room 101</option>
+                <option value="102">Room 102</option>
+                <option value="103">Room 103</option>
+                <option value="104">Room 104</option>
+                <option value="105">Room 105</option>
+                <option value="106">Room 106</option>
+                <option value="107">Room 107</option>
+                <option value="108">Room 108</option>
+                <option value="109">Room 109</option>
+              </select>
+              <input type="date" id="bCheckIn" required />
+              <input type="number" id="bRate" value="1000" min="0" placeholder="Tariff (₹)" required />
+              <select id="bStatus">
+                <option value="Confirmed">Confirmed</option>
+                <option value="Checked-In">Checked-In</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold">+ Save Booking</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Booking Register</h2>
+            <button class="btn btn-outline btn-sm" id="exportCsvBtn">Export CSV Backup</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Guest</th>
+                  <th>Phone</th>
+                  <th>Room</th>
+                  <th>Check-In</th>
+                  <th>Tariff</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KITCHEN, BAR & STAFF NOTES -->
+      <section class="tab-panel" id="tab-notes">
+        <div class="card">
+          <div class="card-head">
+            <h2>Daily Staff, Kitchen &amp; Bar Shift Notes</h2>
+            <button class="btn btn-gold btn-sm" id="saveNotesBtn">Save Notes</button>
+          </div>
+          <textarea id="shiftNotes" rows="8" placeholder="Write veg/non-veg kitchen prep, bar stock reminders, winter geyser checks, or staff shift notes..."></textarea>
+          <p id="notesStatus" style="margin-top:10px; font-size:0.84rem; color:var(--green); font-weight:600;"></p>
+        </div>
+      </section>
+
+      <!-- TAB 4: OWNER SECURITY & PASSWORD HASH GENERATOR -->
+      <section class="tab-panel" id="tab-security">
+        <div class="card">
+          <div class="card-head">
+            <h2>Change Owner Login Credentials</h2>
+          </div>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:18px;">
+            Set your private Owner ID, Password, and PIN below. Clicking <strong>Apply &amp; Generate Hash</strong> immediately updates this browser and gives you the exact SHA-256 hash to paste into <code>CUSTOM_OWNER_HASH</code> inside <code>h11-key-94x.html</code>.
+          </p>
+          <form id="securityForm">
+            <div class="form-grid">
+              <input type="text" id="newOwnerId" placeholder="New Owner ID" required />
+              <input type="password" id="newOwnerPass" placeholder="New Strong Password" required />
+              <input type="password" id="newOwnerPin" inputmode="numeric" maxlength="6" placeholder="New 4-Digit PIN" required />
+            </div>
+            <button type="submit" class="btn btn-gold">Apply &amp; Generate SHA-256 Hash</button>
+          </form>
+          <div class="hash-out" id="hashOut"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const LOGIN_URL = 'h11-key-94x.html';
+    document.getElementById('ownerBadge').textContent = `Owner: ${window.__h11Owner || 'Verified'}`;
+
+    // Logout & 15-Minute Inactivity Auto-Lock
+    function lockAndExit() {
+      sessionStorage.removeItem('h11_owner_session');
+      window.location.replace(LOGIN_URL);
+    }
+    document.getElementById('logoutBtn').addEventListener('click', lockAndExit);
+
+    let idleSeconds = 15 * 60;
+    const resetIdle = () => {
+      idleSeconds = 15 * 60;
+      const raw = sessionStorage.getItem('h11_owner_session');
+      if (raw) {
+        try {
+          const s = JSON.parse(raw);
+          s.exp = Date.now() + 15 * 60 * 1000;
+          sessionStorage.setItem('h11_owner_session', JSON.stringify(s));
+        } catch (_) {}
+      }
+    };
+    ['mousemove', 'keydown', 'click', 'touchstart'].forEach(ev => window.addEventListener(ev, resetIdle, { passive: true }));
+
+    setInterval(() => {
+      idleSeconds--;
+      if (idleSeconds <= 0) return lockAndExit();
+      const m = String(Math.floor(idleSeconds / 60)).padStart(2, '0');
+      const s = String(idleSeconds % 60).padStart(2, '0');
+      document.getElementById('idleTimer').textContent = `${m}:${s}`;
+    }, 1000);
+
+    // Tab Navigation
+    document.querySelectorAll('.side-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ============================================================
+    // ROOMS 101–109 STATE
+    // ============================================================
+    const ROOMS_KEY = 'h11_rooms_state';
+    const defaultRooms = Array.from({ length: 9 }, (_, i) => ({
+      number: 101 + i,
+      status: 'Available',
+      guest: '',
+      rate: 1000
+    }));
+
+    let rooms = JSON.parse(localStorage.getItem(ROOMS_KEY) || 'null') || defaultRooms;
+
+    function saveRooms() {
+      localStorage.setItem(ROOMS_KEY, JSON.stringify(rooms));
+      renderStats();
+    }
+
+    function renderRooms() {
+      const grid = document.getElementById('roomsGrid');
+      grid.innerHTML = '';
+      rooms.forEach((rm, idx) => {
+        const box = document.createElement('div');
+        box.className = 'room-box';
+        box.innerHTML = `
+          <div class="room-top">
+            <span class="room-num">Room ${rm.number}</span>
+            <span class="badge badge-${rm.status}">${rm.status}</span>
+          </div>
+          <select data-room-status="${idx}">
+            <option value="Available" ${rm.status === 'Available' ? 'selected' : ''}>Available</option>
+            <option value="Occupied" ${rm.status === 'Occupied' ? 'selected' : ''}>Occupied</option>
+            <option value="Reserved" ${rm.status === 'Reserved' ? 'selected' : ''}>Reserved</option>
+            <option value="Cleaning" ${rm.status === 'Cleaning' ? 'selected' : ''}>Cleaning</option>
+          </select>
+          <input type="text" placeholder="Guest name (if occupied)" value="${rm.guest.replace(/"/g, '&quot;')}" data-room-guest="${idx}" />
+          <input type="number" min="0" value="${rm.rate}" placeholder="Rate (₹)" data-room-rate="${idx}" />
+        `;
+        grid.appendChild(box);
+      });
+
+      grid.querySelectorAll('[data-room-status]').forEach(el => {
+        el.addEventListener('change', e => {
+          rooms[e.target.dataset.roomStatus].status = e.target.value;
+          saveRooms();
+          renderRooms();
+        });
+      });
+      grid.querySelectorAll('[data-room-guest]').forEach(el => {
+        el.addEventListener('input', e => {
+          rooms[e.target.dataset.roomGuest].guest = e.target.value;
+          saveRooms();
+        });
+      });
+      grid.querySelectorAll('[data-room-rate]').forEach(el => {
+        el.addEventListener('input', e => {
+          rooms[e.target.dataset.roomRate].rate = Number(e.target.value) || 0;
+          saveRooms();
+        });
+      });
+    }
+
+    document.getElementById('resetRoomsBtn').addEventListener('click', () => {
+      rooms = rooms.map(r => ({ ...r, status: 'Available', guest: '' }));
+      saveRooms();
+      renderRooms();
+    });
+
+    // ============================================================
+    // BOOKINGS REGISTER
+    // ============================================================
+    const BOOKINGS_KEY = 'hotel11_bookings';
+    let bookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || '[]');
+
+    function saveBookings() {
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
+      renderBookings();
+      renderStats();
+    }
+
+    function renderBookings() {
+      const tbody = document.getElementById('bookingsBody');
+      if (!bookings.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">No bookings recorded yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = bookings.map((b, idx) => `
+        <tr>
+          <td><strong>${b.name}</strong></td>
+          <td>${b.phone}</td>
+          <td>Room ${b.room}</td>
+          <td>${b.checkIn}</td>
+          <td>₹${Number(b.rate || 1000).toLocaleString('en-IN')}</td>
+          <td><span class="badge badge-${b.status === 'Checked-In' ? 'Occupied' : b.status === 'Confirmed' ? 'Reserved' : 'Cleaning'}">${b.status}</span></td>
+          <td><button class="btn btn-sm btn-danger" data-del-booking="${idx}">Delete</button></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-del-booking]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          bookings.splice(Number(e.target.dataset.delBooking), 1);
+          saveBookings();
+        });
+      });
+    }
+
+    document.getElementById('bCheckIn').value = new Date().toISOString().split('T')[0];
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById('bName').value.trim(),
+        phone: document.getElementById('bPhone').value.trim(),
+        room: document.getElementById('bRoom').value,
+        checkIn: document.getElementById('bCheckIn').value,
+        rate: Number(document.getElementById('bRate').value) || 1000,
+        status: document.getElementById('bStatus').value
+      };
+      bookings.unshift(entry);
+      saveBookings();
+      e.target.reset();
+      document.getElementById('bRate').value = 1000;
+      document.getElementById('bCheckIn').value = new Date().toISOString().split('T')[0];
+    });
+
+    // CSV Export
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['Guest', 'Phone', 'Room', 'Check-In', 'Tariff', 'Status']];
+      bookings.forEach(b => rows.push([b.name, b.phone, b.room, b.checkIn, b.rate, b.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'hotel11-bookings.csv';
+      a.click();
+    });
+
+    // ============================================================
+    // SHIFT NOTES
+    // ============================================================
+    const NOTES_KEY = 'h11_shift_notes';
+    const notesEl = document.getElementById('shiftNotes');
+    notesEl.value = localStorage.getItem(NOTES_KEY) || '';
+    document.getElementById('saveNotesBtn').addEventListener('click', () => {
+      localStorage.setItem(NOTES_KEY, notesEl.value);
+      document.getElementById('notesStatus').textContent = 'Notes saved locally.';
+      setTimeout(() => document.getElementById('notesStatus').textContent = '', 2500);
+    });
+
+    // ============================================================
+    // OWNER SECURITY HASH GENERATOR
+    // ============================================================
+    document.getElementById('securityForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('newOwnerId').value.trim();
+      const p = document.getElementById('newOwnerPass').value;
+      const pin = document.getElementById('newOwnerPin').value.trim();
+      const hash = window.__h11Sha256(`H11_SALT_94X::${u}::${p}::${pin}`);
+
+      localStorage.setItem('h11_custom_owner_hash', hash);
+      const out = document.getElementById('hashOut');
+      out.style.display = 'block';
+      out.innerHTML = `<strong>Saved for this browser!</strong><br>To lock permanently across all devices, paste this into <code>CUSTOM_OWNER_HASH</code> in <code>h11-key-94x.html</code> and delete the DEMO lines:<br><br>${hash}`;
+      e.target.reset();
+    });
+
+    // ============================================================
+    // STATS
+    // ============================================================
+    function renderStats() {
+      const available = rooms.filter(r => r.status === 'Available').length;
+      const occupied = rooms.filter(r => r.status === 'Occupied');
+      const rev = occupied.reduce((sum, r) => sum + (Number(r.rate) || 0), 0);
+
+      document.getElementById('statAvailable').textContent = available;
+      document.getElementById('statOccupied').textContent = occupied.length;
+      document.getElementById('statBookings').textContent = bookings.length;
+      document.getElementById('statRevenue').textContent = '₹' + rev.toLocaleString('en-IN');
+    }
+
+    renderRooms();
+    renderBookings();
+    renderStats();
+  </script>
+</body>
+</html>

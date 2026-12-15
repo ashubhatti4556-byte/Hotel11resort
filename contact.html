@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us & Book Now | Hotel 11 Resort Mansa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --sand: #F4EFE6;
+      --card: #FFFFFF;
+      --gold: #B89668;
+      --gold-dark: #9B7B4F;
+      --gold-light: #E2C69B;
+      --gold-soft: rgba(184, 150, 104, 0.14);
+      --text: #1E1C1A;
+      --muted: #656058;
+      --border: #E8E1D5;
+      --shadow-sm: 0 8px 24px rgba(30, 28, 26, 0.05);
+      --shadow-md: 0 22px 54px rgba(30, 28, 26, 0.14);
+      --serif: 'Playfair Display', Georgia, serif;
+      --seasons: 'The Seasons', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+    .container { width: min(1180px, 92%); margin: 0 auto; position: relative; z-index: 2; }
+
+    /* Soft Mouse-Following Ambient Spotlight */
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(184, 150, 104, 0.13) 0%, rgba(226, 198, 155, 0.05) 40%, transparent 72%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+    body:hover .cursor-glow { opacity: 1; }
+
+    /* Ambient Floating Background Orbs & Gold Particles */
+    .ambient-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.38;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, rgba(184, 150, 104, 0.45), transparent 70%);
+      top: -110px; right: -80px;
+    }
+    .orb-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(226, 198, 155, 0.42), transparent 70%);
+      bottom: 8%; left: -100px;
+      animation-delay: -6s;
+      animation-duration: 20s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 45px) scale(1.08); }
+      100% { transform: translate(-25px, 20px) scale(0.95); }
+    }
+
+    .gold-particles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .gold-particles span {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light), var(--gold));
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.28; }
+      100% { transform: translateY(-90vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+      background-size: 200% 100%;
+      animation: gradientFlow 3s linear infinite;
+      box-shadow: 0 0 10px rgba(184, 150, 104, 0.55);
+      z-index: 2000;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Navbar & Larger Animated Logo */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(250, 248, 244, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232, 225, 213, 0.85);
+      transition: box-shadow 0.35s ease, background 0.35s ease;
+    }
+    .navbar.scrolled {
+      box-shadow: 0 12px 32px rgba(30, 28, 26, 0.07);
+      background: rgba(250, 248, 244, 0.96);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 92px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 2px;
+    }
+    .brand-logo {
+      height: 68px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(184, 150, 104, 0.25));
+      animation: logoGlow 4.5s ease-in-out infinite alternate;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .brand:hover .brand-logo {
+      transform: scale(1.06);
+      filter: drop-shadow(0 10px 22px rgba(184, 150, 104, 0.45));
+    }
+    .brand-fallback {
+      width: 52px; height: 52px; border: 1.5px solid var(--gold); border-radius: 12px;
+      display: none; place-items: center; color: var(--gold-dark); font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--sand));
+    }
+    @keyframes logoGlow {
+      0% { filter: drop-shadow(0 4px 10px rgba(184, 150, 104, 0.18)); }
+      100% { filter: drop-shadow(0 8px 18px rgba(184, 150, 104, 0.42)); }
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.95rem; font-weight: 500; color: var(--muted);
+      position: relative; padding: 6px 0; transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after, .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 1.2rem; cursor: pointer; }
+
+    /* Animated Book Now CTA Button (Shimmer + Pulse Halo) */
+    .btn-gold {
+      position: relative; overflow: visible;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff; border: none; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 150, 104, 0.32);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .btn-gold .btn-shine { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+    .btn-gold .btn-shine::before {
+      content: ''; position: absolute; top: 0; left: -120%; width: 70%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg); transition: left 0.65s ease;
+    }
+    .btn-gold:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 32px rgba(184, 150, 104, 0.44); }
+    .btn-gold:hover .btn-shine::before { left: 140%; }
+    .btn-gold:active { transform: translateY(0) scale(0.98); }
+
+    .btn-book-pulse::after {
+      content: ''; position: absolute; inset: -3px; border-radius: 999px;
+      border: 2px solid var(--gold); opacity: 0; pointer-events: none;
+      animation: bookPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes bookPulse {
+      0% { transform: scale(0.98); opacity: 0.7; }
+      70% { transform: scale(1.16, 1.38); opacity: 0; }
+      100% { transform: scale(1.16, 1.38); opacity: 0; }
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
+      background: rgba(255, 255, 255, 0.85); color: var(--gold-dark);
+      border: 1.5px solid var(--gold); cursor: pointer; backdrop-filter: blur(8px);
+      transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-outline:hover { background: var(--gold-soft); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(184, 150, 104, 0.16); }
+
+    /* Section Header */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 14px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(184, 150, 104, 0.10);
+      border: 1px solid rgba(184, 150, 104, 0.22);
+    }
+    .section { padding: 80px 0 92px; position: relative; z-index: 2; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 54px; }
+    .section-head h1 { font-family: var(--serif); font-size: clamp(2.3rem, 4.5vw, 3.5rem); line-height: 1.14; margin-bottom: 14px; }
+    .section-head p { color: var(--muted); font-size: 1.03rem; }
+
+    .gold-text {
+      background: linear-gradient(120deg, var(--gold-dark) 0%, var(--gold) 45%, #D9B682 55%, var(--gold-dark) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 5.5s linear infinite;
+    }
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .head-divider {
+      width: 84px; height: 3px; margin: 20px auto 0; border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    .section-head.revealed .head-divider { transform: scaleX(1); }
+
+    /* Contact Info Cards (4-Column with Instagram) */
+    .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 46px; }
+    .info-card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 20px; text-align: center;
+      box-shadow: var(--shadow-sm); overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s, border-color 0.4s;
+      will-change: transform; transform-style: preserve-3d;
+    }
+    .info-card::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 150, 104, 0.16), transparent 60%);
+      opacity: 0; transition: opacity 0.35s ease;
+    }
+    .info-card:hover { box-shadow: var(--shadow-md); border-color: rgba(184, 150, 104, 0.58); }
+    .info-card:hover::after { opacity: 1; }
+
+    .info-icon {
+      width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 15px;
+      background: var(--gold-soft); color: var(--gold-dark);
+      display: grid; place-items: center; font-size: 1.4rem;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s, color 0.35s;
+    }
+    .info-card:hover .info-icon {
+      transform: translateY(-4px) rotate(-6deg) scale(1.08);
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+    }
+    .info-card h3 { font-family: var(--serif); font-size: 1.25rem; margin-bottom: 8px; }
+    .info-card p, .info-card a { color: var(--muted); font-size: 0.92rem; display: block; transition: color 0.25s; }
+    .info-card a:hover { color: var(--gold-dark); }
+    .ig-handle {
+      margin-top: 8px;
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--gold-dark) !important;
+      background: var(--gold-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem !important;
+    }
+    .ig-handle:hover { background: var(--gold); color: #fff !important; }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
+      font-size: 0.78rem; font-weight: 700; color: #2E7D32;
+      background: rgba(46, 125, 50, 0.1); padding: 4px 12px; border-radius: 999px;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #2E7D32; position: relative; }
+    .live-dot::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid #2E7D32; animation: pulseRing 2s infinite; }
+    @keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.8; } 75%, 100% { transform: scale(1.9); opacity: 0; } }
+
+    /* Main Split Layout: Form + Map */
+    .contact-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 34px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+    }
+    .panel h2 { font-family: var(--serif); font-size: 1.75rem; margin-bottom: 6px; }
+    .panel-sub { color: var(--muted); font-size: 0.93rem; margin-bottom: 24px; }
+
+    /* Interactive Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 15px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 0.94rem; outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s, transform 0.25s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold); background: #fff;
+      box-shadow: 0 0 0 4px rgba(184, 150, 104, 0.16); transform: translateY(-1px);
+    }
+    .field textarea { resize: vertical; min-height: 105px; }
+
+    /* Selectable Service Chips */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .chip {
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--bg); font-size: 0.84rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); user-select: none;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--text); transform: translateY(-2px); }
+    .chip.selected { background: var(--gold); border-color: var(--gold); color: #fff; box-shadow: 0 6px 14px rgba(184, 150, 104, 0.3); }
+
+    .form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+    /* Animated Form Success State */
+    .success-box { display: none; text-align: center; padding: 36px 16px; animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .success-box.show { display: block; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.9) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .check-circle { width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 50%; background: rgba(46, 125, 50, 0.12); display: grid; place-items: center; }
+    .check-circle svg {
+      width: 34px; height: 34px; stroke: #2E7D32; stroke-width: 3; fill: none;
+      stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 50; stroke-dashoffset: 50;
+      animation: drawCheck 0.65s ease 0.15s forwards;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    /* Map Panel */
+    .map-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .map-frame { width: 100%; height: 290px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--sand); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; filter: sepia(12%) contrast(98%); transition: filter 0.4s; }
+    .map-frame:hover iframe { filter: sepia(0%) contrast(100%); }
+    .quick-book-card {
+      background: linear-gradient(135deg, var(--sand), #FBF7F0);
+      border: 1px solid rgba(184, 150, 104, 0.32);
+      border-radius: 16px; padding: 22px;
+    }
+    .quick-book-card h3 { font-family: var(--serif); font-size: 1.25rem; margin-bottom: 6px; }
+    .quick-book-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Book Now Animated Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(30, 28, 26, 0.52); backdrop-filter: blur(8px);
+      z-index: 3000; display: grid; place-items: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: min(520px, 100%); background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 32px; box-shadow: 0 28px 70px rgba(30, 28, 26, 0.24);
+      position: relative; transform: translateY(30px) scale(0.94);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); max-height: 92vh; overflow-y: auto;
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px; width: 36px; height: 36px;
+      border-radius: 50%; border: 1px solid var(--border); background: var(--bg);
+      font-size: 1.1rem; cursor: pointer; display: grid; place-items: center;
+      transition: transform 0.3s, background 0.25s, color 0.25s;
+    }
+    .modal-close:hover { transform: rotate(90deg); background: var(--gold); color: #fff; border-color: var(--gold); }
+    .modal-card h2 { font-family: var(--serif); font-size: 1.7rem; margin-bottom: 6px; }
+    .modal-card .panel-sub { margin-bottom: 20px; }
+
+    /* Footer & Closing Tagline in The Seasons Font */
+    footer { background: var(--sand); border-top: 1px solid var(--border); padding: 54px 0 40px; text-align: center; position: relative; z-index: 2; }
+    .footer-brand { justify-content: center; margin-bottom: 14px; }
+    .footer-brand .brand-logo { height: 78px; max-width: 240px; }
+    footer p { color: var(--muted); font-size: 0.9rem; margin-bottom: 6px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin: 18px 0; font-size: 0.92rem; font-weight: 500; }
+    .footer-links a { transition: color 0.25s; }
+    .footer-links a:hover { color: var(--gold-dark); }
+
+    .tagline-seasons {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(184, 150, 104, 0.28);
+      font-family: var(--seasons);
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, var(--gold-dark) 0%, var(--gold) 45%, #D9B682 55%, var(--gold-dark) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 6s linear infinite;
+    }
+
+    /* Scroll reveal */
+    [data-reveal] {
+      opacity: 0; transform: translateY(38px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0) scale(1); }
+
+    @media (max-width: 1020px) {
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-inner { height: 82px; }
+      .brand-logo { height: 56px; max-width: 170px; }
+      .brand { font-size: 1.25rem; }
+      .info-grid, .form-grid { grid-template-columns: 1fr; }
+      .nav-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links {
+        position: fixed; top: 82px; left: 0; right: 0; background: var(--bg);
+        border-bottom: 1px solid var(--border); flex-direction: column;
+        padding: 24px; gap: 16px; display: none; animation: slideDown 0.3s ease;
+      }
+      .nav-links.open { display: flex; }
+      .cursor-glow { display: none; }
+      @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="gold-particles" id="goldParticles" aria-hidden="true"></div>
+  <div class="scroll-progress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img
+            src="D:\hotel 11 website\images\logo.jpeg"
+            alt="Hotel 11 Resort Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="brand-fallback">11</span>
+        </span>
+        <span>Hotel 11 Resort</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="contact.html" class="active">Contact Us</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn-gold btn-book-pulse nav-cta" data-open-booking>
+        <span class="btn-shine"></span>Book Now ✦
+      </button>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">✦ Open 24 Hours • Mansa, Punjab</span>
+          <h1>Contact Us & <span class="gold-text">Reservations</span></h1>
+          <p>Reserve a table, order Veg & Non-Veg meals, or inquire about our Bar & Snacks — we’re always ready to welcome you.</p>
+          <div class="head-divider"></div>
+        </div>
+
+        <!-- Animated Contact Info Cards (Including Instagram) -->
+        <div class="info-grid">
+          <article class="info-card" data-reveal data-delay="0" data-tilt>
+            <div class="info-icon">📞</div>
+            <h3>Call Us Anytime</h3>
+            <a href="tel:+917696087114">+91 76960 87114</a>
+            <a href="tel:+917009524314">+91 70095 24314</a>
+          </article>
+
+          <article class="info-card" data-reveal data-delay="100" data-tilt>
+            <div class="info-icon">📍</div>
+            <h3>Visit Our Location</h3>
+            <p>Near Ramditta Chowk,<br />Mansa, Punjab</p>
+          </article>
+
+          <article class="info-card" data-reveal data-delay="200" data-tilt>
+            <div class="info-icon">🕒</div>
+            <h3>Service Hours</h3>
+            <p>Food, Bar & Snacks</p>
+            <span class="live-badge"><span class="live-dot"></span> Open 24 Hours</span>
+          </article>
+
+          <article class="info-card" data-reveal data-delay="300" data-tilt>
+            <div class="info-icon">📸</div>
+            <h3>Follow on Instagram</h3>
+            <p>Updates & Resort Highlights</p>
+            <a href="https://instagram.com/hotel11eleven" target="_blank" rel="noopener" class="ig-handle">@hotel11eleven</a>
+          </article>
+        </div>
+
+        <!-- Split Form & Location Map -->
+        <div class="contact-split">
+          <div class="panel" data-reveal data-delay="80">
+            <h2>Send an Inquiry</h2>
+            <p class="panel-sub">Fill in your details below and our team will confirm your request promptly.</p>
+
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cName">Your Name</label>
+                  <input type="text" id="cName" placeholder="e.g. A.B.C" required />
+                </div>
+                <div class="field">
+                  <label for="cPhone">Phone Number</label>
+                  <input type="tel" id="cPhone" placeholder="+91 XXXXXXXXX" required />
+                </div>
+                <div class="field full">
+                  <label>What are you interested in?</label>
+                  <div class="chip-group" id="serviceChips">
+                    <span class="chip selected">Veg Food</span>
+                    <span class="chip">Non-Veg Food</span>
+                    <span class="chip">Alcohol & Drinks</span>
+                    <span class="chip">Snacks</span>
+                    <span class="chip">Table Booking</span>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="cMsg">Message / Special Request</label>
+                  <textarea id="cMsg" placeholder="Tell us your preferred time, number of guests, or dishes..." required></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-gold">
+                  <span class="btn-shine"></span>Send Message →
+                </button>
+                <button type="button" class="btn-outline" data-open-booking>Quick Book Now</button>
+              </div>
+            </form>
+
+            <div class="success-box" id="contactSuccess">
+              <div class="check-circle">
+                <svg viewBox="0 0 36 36"><path d="M8 19l7 7 13-15" /></svg>
+              </div>
+              <h3 style="font-family: var(--serif); font-size: 1.5rem; margin-bottom: 6px;">Message Received!</h3>
+              <p style="color: var(--muted); margin-bottom: 18px;">Thank you for contacting Hotel 11 Resort. Our team will reach out to you shortly.</p>
+              <button type="button" class="btn-outline" id="resetContact">Send Another Message</button>
+            </div>
+          </div>
+
+          <div class="panel map-panel" data-reveal data-delay="180">
+            <div>
+              <h2>Find Us in Mansa</h2>
+              <p class="panel-sub">Conveniently located near Ramditta Chowk with easy access day and night.</p>
+              <div class="map-frame">
+                <iframe
+                  title="Hotel 11 Resort Mansa Map"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Ramditta+Chowk+Mansa+Punjab&output=embed">
+                </iframe>
+              </div>
+            </div>
+
+            <div class="quick-book-card">
+              <h3>Want an Instant Table or Order?</h3>
+              <p>Use our express Book Now option to reserve your dining table, bar seating, or food order in seconds.</p>
+              <button type="button" class="btn-gold btn-book-pulse" data-open-booking>
+                <span class="btn-shine"></span>Book Now ✦
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Animated Book Now Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      <span class="eyebrow">✦ Express Reservation</span>
+      <h2 id="modalTitle">Book Now at Hotel 11 Resort</h2>
+      <p class="panel-sub">Reserve your table or pre-order Veg, Non-Veg, Bar & Snacks.</p>
+
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="bName">Full Name</label>
+            <input type="text" id="bName" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="bPhone">Mobile Number</label>
+            <input type="tel" id="bPhone" placeholder="+91 76960 87114" required />
+          </div>
+          <div class="field">
+            <label for="bDate">Date</label>
+            <input type="date" id="bDate" required />
+          </div>
+          <div class="field">
+            <label for="bGuests">Guests</label>
+            <select id="bGuests">
+              <option>1 – 2 Guests</option>
+              <option>3 – 5 Guests</option>
+              <option>6 – 10 Guests</option>
+              <option>10+ Group / Party</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="bType">Booking Preference</label>
+            <select id="bType">
+              <option>Veg & Non-Veg Dining Table</option>
+              <option>Bar & Alcohol Lounge</option>
+              <option>Snacks & Drinks Table</option>
+              <option>Full Dining + Bar Package</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 6px;">
+          <span class="btn-shine"></span>Confirm Booking ✦
+        </button>
+      </form>
+
+      <div class="success-box" id="bookingSuccess">
+        <div class="check-circle">
+          <svg viewBox="0 0 36 36"><path d="M8 19l7 7 13-15" /></svg>
+        </div>
+        <h3 style="font-family: var(--serif); font-size: 1.5rem; margin-bottom: 6px;">Booking Confirmed!</h3>
+        <p id="bookingSummary" style="color: var(--muted); margin-bottom: 18px;"></p>
+        <div class="form-actions" style="justify-content: center;">
+          <a id="whatsappLink" href="#" target="_blank" rel="noopener" class="btn-gold">
+            <span class="btn-shine"></span>Send on WhatsApp →
+          </a>
+          <button type="button" class="btn-outline" id="closeAfterSuccess">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <a href="index.html" class="brand footer-brand">
+        <span class="brand-logo-wrap">
+          <img
+            src="./images/logo.jpeg"
+            alt="Hotel 11 Resort Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="brand-fallback">11</span>
+        </span>
+        <span>Hotel 11 Resort</span>
+      </a>
+      <p>Near Ramditta Chowk, Mansa, Punjab • Open 24 Hours</p>
+      <p>+91 76960 87114 • +91 70095 24314 • Instagram: <a href="https://instagram.com/hotel11eleven" target="_blank" rel="noopener" style="color: var(--gold-dark); font-weight: 600;">@hotel11eleven</a></p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="service.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <p>© 2026 Hotel 11 Resort. All rights reserved.</p>
+      <div class="tagline-seasons" data-reveal>FEEL THE ELEGANCE, LIVE THE ELEGANCE</div>
+    </div>
+  </footer>
+
+  <script>
+    const bar = document.querySelector('.scroll-progress');
+    const nav = document.querySelector('.navbar');
+    const cursorGlow = document.getElementById('cursorGlow');
+
+    // Ambient Mouse Spotlight
+    window.addEventListener('mousemove', e => {
+      if (cursorGlow) {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      }
+    }, { passive: true });
+
+    // Subtle Floating Gold Particles
+    const particleWrap = document.getElementById('goldParticles');
+    if (particleWrap) {
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement('span');
+        const size = 3 + Math.random() * 5;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.animationDuration = (10 + Math.random() * 10) + 's';
+        dot.style.animationDelay = (Math.random() * 8) + 's';
+        particleWrap.appendChild(dot);
+      }
+    }
+
+    // Scroll progress & navbar state
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0) bar.style.width = (s / h) * 100 + '%';
+      nav.classList.toggle('scrolled', s > 20);
+    }, { passive: true });
+
+    document.querySelector('.nav-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+
+    // Scroll reveal observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.transitionDelay = (e.target.dataset.delay || 0) + 'ms';
+          e.target.classList.add('revealed');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+
+    // 3D tilt + golden cursor spotlight on info cards
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = e.clientX - r.left;
+        const py = e.clientY - r.top;
+        const x = px / r.width - 0.5;
+        const y = py / r.height - 0.5;
+        card.style.setProperty('--mx', `${px}px`);
+        card.style.setProperty('--my', `${py}px`);
+        card.style.transitionDelay = '0ms';
+        card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateY(0)';
+      });
+    });
+
+    // Interactive selectable service chips
+    document.querySelectorAll('#serviceChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => chip.classList.toggle('selected'));
+    });
+
+    // Contact form submit animation
+    const contactForm = document.getElementById('contactForm');
+    const contactSuccess = document.getElementById('contactSuccess');
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      contactForm.style.display = 'none';
+      contactSuccess.classList.add('show');
+    });
+    document.getElementById('resetContact').addEventListener('click', () => {
+      contactForm.reset();
+      contactSuccess.classList.remove('show');
+      contactForm.style.display = 'block';
+    });
+
+    // Book Now Modal controls
+    const modal = document.getElementById('bookingModal');
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingSuccess = document.getElementById('bookingSuccess');
+    const bDate = document.getElementById('bDate');
+    bDate.valueAsDate = new Date();
+
+    const openModal = () => {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('[data-open-booking]').forEach(btn => btn.addEventListener('click', openModal));
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('closeAfterSuccess').addEventListener('click', () => {
+      closeModal();
+      setTimeout(() => {
+        bookingForm.reset();
+        bDate.valueAsDate = new Date();
+        bookingSuccess.classList.remove('show');
+        bookingForm.style.display = 'block';
+      }, 350);
+    });
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    // Booking form submit + WhatsApp handoff
+    bookingForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const phone = document.getElementById('bPhone').value.trim();
+      const date = bDate.value;
+      const guests = document.getElementById('bGuests').value;
+      const type = document.getElementById('bType').value;
+
+      document.getElementById('bookingSummary').textContent =
+        `Thank you, ${name}! Your request for ${type} (${guests}) on ${date} is ready.`;
+
+      const waText = encodeURIComponent(
+        `Hello Hotel 11 Resort, I would like to book:\nName: ${name}\nPhone: ${phone}\nDate: ${date}\nGuests: ${guests}\nPreference: ${type}`
+      );
+      document.getElementById('whatsappLink').href = `https://wa.me/917696087114?text=${waText}`;
+
+      bookingForm.style.display = 'none';
+      bookingSuccess.classList.add('show');
+    });
+  </script>
+</body>
+</html>

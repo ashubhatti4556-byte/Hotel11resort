@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Owner Access | Hotel 11 Resort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --sand: #F4EFE6;
+      --card: #FFFFFF;
+      --gold: #B89668;
+      --gold-dark: #9B7B4F;
+      --gold-light: #E2C69B;
+      --text: #1E1C1A;
+      --muted: #656058;
+      --border: #E8E1D5;
+      --danger: #C0392B;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font-family: var(--sans);
+      background: radial-gradient(circle at 15% 15%, rgba(226, 198, 155, 0.32), transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(184, 150, 104, 0.22), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .gate-card {
+      width: min(440px, 100%);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(184, 150, 104, 0.35);
+      border-radius: 26px;
+      padding: 40px 34px;
+      box-shadow: 0 26px 64px rgba(30, 28, 26, 0.12);
+      animation: cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(24px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gate-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .logo-box img {
+      height: 68px;
+      width: auto;
+      border-radius: 12px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(184, 150, 104, 0.28));
+    }
+    .logo-fallback {
+      width: 58px; height: 58px;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      display: none;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: linear-gradient(135deg, #fff, var(--sand));
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: rgba(184, 150, 104, 0.12);
+      border: 1px solid rgba(184, 150, 104, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .gate-head h1 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      margin-bottom: 4px;
+    }
+    .gate-head p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    .field input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FCFBF8;
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+    .field input:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(184, 150, 104, 0.14);
+    }
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .toggle-pass:hover { color: var(--gold-dark); }
+
+    .btn-login {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(184, 150, 104, 0.34);
+      transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+    }
+    .btn-login:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(184, 150, 104, 0.45);
+    }
+    .btn-login:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .gate-foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .gate-foot a {
+      color: var(--gold-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .gate-foot a:hover { text-decoration: underline; }
+
+    .shake {
+      animation: shakeAnim 0.38s ease;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="gate-card" id="gateCard">
+    <div class="gate-head">
+      <div class="logo-box">
+        <img
+          src="./images/logo.jpeg"
+          alt="Hotel 11 Resort"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <span class="logo-fallback">11</span>
+      </div>
+      <div><span class="pill">Restricted Owner Access</span></div>
+      <h1>Hotel 11 Portal</h1>
+      <p>Authorized management sign-in only</p>
+    </div>
+
+    <form id="ownerLoginForm" autocomplete="off">
+      <div class="field">
+        <label for="ownerUser">Owner ID</label>
+        <input type="text" id="ownerUser" placeholder="Enter your owner ID" required />
+      </div>
+
+      <div class="field">
+        <label for="ownerPass">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="ownerPass" placeholder="Enter your password" required />
+          <button type="button" class="toggle-pass" id="togglePass">Show</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ownerPin">4-Digit Security PIN</label>
+        <input type="password" id="ownerPin" inputmode="numeric" maxlength="6" placeholder="••••" required />
+      </div>
+
+      <button type="submit" class="btn-login" id="loginBtn">Verify &amp; Enter Desk →</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+
+    <div class="gate-foot">
+      <a href="index.html">← Return to Hotel 11 Resort</a>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION:
+    // 1) First time login: Owner ID = jxtin11 | Pass = Hotel11@2026 | PIN = 7114
+    // 2) After signing in, open the "Security" tab in the panel to generate
+    //    your own SHA-256 hash and paste it into CUSTOM_OWNER_HASH below.
+    // 3) Once pasted, delete the DEMO_* lines so no plaintext password exists.
+    // =========================================================================
+    const DASHBOARD_URL = 'h11-suite-desk-82q.html';
+    const CUSTOM_OWNER_HASH = ''; // <-- Paste your generated SHA-256 hash here
+
+    // Temporary initial credentials (used only while CUSTOM_OWNER_HASH is empty)
+    const DEMO_USER = 'jxtin11';
+    const DEMO_PASS = 'Hotel11@2026';
+    const DEMO_PIN  = '7114';
+
+    // Pure-JS SHA-256 (works identically on local file:// and live https://)
+    function sha256(str) {
+      const ascii = Array.from(new TextEncoder().encode(str), b => String.fromCharCode(b)).join('');
+      function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const maxWord = Math.pow(2, 32);
+      let i, j, result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      let hash = sha256.h = sha256.h || [];
+      const k = sha256.k = sha256.k || [];
+      let primeCounter = k.length;
+      const isComposite = {};
+      for (let c = 2; primeCounter < 64; c++) {
+        if (!isComposite[c]) {
+          for (i = 0; i < 313; i += c) isComposite[i] = c;
+          hash[primeCounter] = (Math.pow(c, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+        }
+      }
+      let msg = ascii + '\x80';
+      while (msg.length % 64 - 56) msg += '\x00';
+      for (i = 0; i < msg.length; i++) {
+        j = msg.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = asciiBitLength;
+      for (j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    const EXPECTED_HASH = CUSTOM_OWNER_HASH.trim()
+      || localStorage.getItem('h11_custom_owner_hash')
+      || sha256(`H11_SALT_94X::${DEMO_USER}::${DEMO_PASS}::${DEMO_PIN}`);
+
+    const form = document.getElementById('ownerLoginForm');
+    const gateCard = document.getElementById('gateCard');
+    const statusMsg = document.getElementById('statusMsg');
+    const loginBtn = document.getElementById('loginBtn');
+    const passInput = document.getElementById('ownerPass');
+    const togglePass = document.getElementById('togglePass');
+
+    togglePass.addEventListener('click', () => {
+      const hidden = passInput.type === 'password';
+      passInput.type = hidden ? 'text' : 'password';
+      togglePass.textContent = hidden ? 'Hide' : 'Show';
+    });
+
+    // Brute-force lockout check
+    const LOCK_KEY = 'h11_lockout_until';
+    const FAIL_KEY = 'h11_fail_count';
+
+    function checkLockout() {
+      const until = parseInt(localStorage.getItem(LOCK_KEY) || '0', 10);
+      const now = Date.now();
+      if (until > now) {
+        const secs = Math.ceil((until - now) / 1000);
+        loginBtn.disabled = true;
+        statusMsg.textContent = `Too many failed attempts. Locked for ${secs}s.`;
+        setTimeout(checkLockout, 1000);
+        return true;
+      }
+      loginBtn.disabled = false;
+      if (statusMsg.textContent.startsWith('Too many')) statusMsg.textContent = '';
+      return false;
+    }
+    checkLockout();
+
+    // Redirect immediately if already authenticated
+    const existing = sessionStorage.getItem('h11_owner_session');
+    if (existing) {
+      try {
+        const parsed = JSON.parse(existing);
+        if (parsed.sig === sha256(parsed.nonce + '::H11_OWNER_OK') && parsed.exp > Date.now()) {
+          window.location.replace(DASHBOARD_URL);
+        }
+      } catch (_) {}
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (checkLockout()) return;
+
+      const u = document.getElementById('ownerUser').value.trim();
+      const p = document.getElementById('ownerPass').value;
+      const pin = document.getElementById('ownerPin').value.trim();
+
+      const enteredHash = sha256(`H11_SALT_94X::${u}::${p}::${pin}`);
+
+      if (enteredHash === EXPECTED_HASH) {
+        localStorage.removeItem(FAIL_KEY);
+        localStorage.removeItem(LOCK_KEY);
+
+        const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+        const sessionPayload = {
+          owner: u,
+          nonce,
+          sig: sha256(nonce + '::H11_OWNER_OK'),
+          exp: Date.now() + 15 * 60 * 1000 // 15-minute idle session
+        };
+        sessionStorage.setItem('h11_owner_session', JSON.stringify(sessionPayload));
+        window.location.replace(DASHBOARD_URL);
+      } else {
+        const fails = parseInt(localStorage.getItem(FAIL_KEY) || '0', 10) + 1;
+        localStorage.setItem(FAIL_KEY, String(fails));
+
+        gateCard.classList.remove('shake');
+        void gateCard.offsetWidth;
+        gateCard.classList.add('shake');
+
+        if (fails >= 5) {
+          localStorage.setItem(LOCK_KEY, String(Date.now() + 60 * 1000));
+          localStorage.setItem(FAIL_KEY, '0');
+          checkLockout();
+        } else {
+          statusMsg.textContent = `Access denied. ${5 - fails} attempt(s) remaining.`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food, Drinks & Snacks | Hotel 11 Resort Mansa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --sand: #F4EFE6;
+      --card: #FFFFFF;
+      --gold: #B89668;
+      --gold-dark: #9B7B4F;
+      --gold-light: #E2C69B;
+      --gold-soft: rgba(184, 150, 104, 0.14);
+      --text: #1E1C1A;
+      --muted: #656058;
+      --border: #E8E1D5;
+      --shadow-sm: 0 8px 24px rgba(30, 28, 26, 0.05);
+      --shadow-md: 0 22px 54px rgba(30, 28, 26, 0.14);
+      --serif: 'Playfair Display', Georgia, serif;
+      --seasons: 'The Seasons', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .container { width: min(1180px, 92%); margin: 0 auto; position: relative; z-index: 2; }
+
+    /* Soft Mouse-Following Ambient Spotlight */
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(184, 150, 104, 0.13) 0%, rgba(226, 198, 155, 0.05) 40%, transparent 72%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+    body:hover .cursor-glow { opacity: 1; }
+
+    /* Ambient Floating Background Orbs & Gold Particles */
+    .ambient-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.38;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, rgba(184, 150, 104, 0.45), transparent 70%);
+      top: -110px; right: -80px;
+    }
+    .orb-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(226, 198, 155, 0.42), transparent 70%);
+      bottom: 8%; left: -100px;
+      animation-delay: -6s;
+      animation-duration: 20s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 45px) scale(1.08); }
+      100% { transform: translate(-25px, 20px) scale(0.95); }
+    }
+
+    .gold-particles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .gold-particles span {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light), var(--gold));
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.28; }
+      100% { transform: translateY(-90vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+      background-size: 200% 100%;
+      animation: gradientFlow 3s linear infinite;
+      box-shadow: 0 0 10px rgba(184, 150, 104, 0.55);
+      z-index: 2000;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Navbar & Larger Animated Logo */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(250, 248, 244, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232, 225, 213, 0.85);
+      transition: box-shadow 0.35s ease, background 0.35s ease;
+    }
+    .navbar.scrolled {
+      box-shadow: 0 12px 32px rgba(30, 28, 26, 0.07);
+      background: rgba(250, 248, 244, 0.96);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 92px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 2px;
+    }
+    .brand-logo {
+      height: 68px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(184, 150, 104, 0.25));
+      animation: logoGlow 4.5s ease-in-out infinite alternate;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .brand:hover .brand-logo {
+      transform: scale(1.06);
+      filter: drop-shadow(0 10px 22px rgba(184, 150, 104, 0.45));
+    }
+    .brand-fallback {
+      width: 52px; height: 52px; border: 1.5px solid var(--gold); border-radius: 12px;
+      display: none; place-items: center; color: var(--gold-dark); font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--sand));
+    }
+    @keyframes logoGlow {
+      0% { filter: drop-shadow(0 4px 10px rgba(184, 150, 104, 0.18)); }
+      100% { filter: drop-shadow(0 8px 18px rgba(184, 150, 104, 0.42)); }
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.95rem; font-weight: 500; color: var(--muted);
+      position: relative; padding: 6px 0; transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after, .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 1.2rem; cursor: pointer; }
+
+    /* Shimmering Gold Button */
+    .btn-gold {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(184, 150, 104, 0.32);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .btn-gold::before {
+      content: ''; position: absolute; top: 0; left: -120%; width: 70%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-22deg); transition: left 0.65s ease;
+    }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(184, 150, 104, 0.44); }
+    .btn-gold:hover::before { left: 140%; }
+
+    /* Section Typography */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 14px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(184, 150, 104, 0.10);
+      border: 1px solid rgba(184, 150, 104, 0.22);
+    }
+    .section { padding: 80px 0 92px; position: relative; z-index: 2; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 56px; }
+    .section-head h1 { font-family: var(--serif); font-size: clamp(2.3rem, 4.5vw, 3.5rem); line-height: 1.14; margin-bottom: 14px; }
+    .section-head p { color: var(--muted); font-size: 1.03rem; }
+
+    .gold-text {
+      background: linear-gradient(120deg, var(--gold-dark) 0%, var(--gold) 45%, #D9B682 55%, var(--gold-dark) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 5.5s linear infinite;
+    }
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Animated gold divider under heading */
+    .head-divider {
+      width: 84px; height: 3px; margin: 20px auto 0; border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    .section-head.revealed .head-divider { transform: scaleX(1); }
+
+    /* Cards with Spotlight, 3D Tilt & Sweeping Sheen */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+    .card::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 150, 104, 0.16), transparent 60%);
+      opacity: 0; transition: opacity 0.35s ease; z-index: 3;
+    }
+    .card:hover { box-shadow: var(--shadow-md); border-color: rgba(184, 150, 104, 0.6); }
+    .card:hover::after { opacity: 1; }
+
+    .card-img { height: 265px; overflow: hidden; background: var(--sand); position: relative; }
+    .card-img::before {
+      content: '';
+      position: absolute;
+      top: -20%; left: -140%;
+      width: 60%; height: 140%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      z-index: 2;
+      transition: left 0.85s ease;
+    }
+    .card:hover .card-img::before { left: 150%; }
+
+    .card-img img {
+      transform: scale(1.12);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
+    .card.revealed .card-img img { transform: scale(1); }
+    .card:hover .card-img img { transform: scale(1.08); }
+
+    /* Floating tag over image */
+    .img-badge {
+      position: absolute; top: 14px; right: 14px; z-index: 4;
+      background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(10px);
+      color: var(--text); font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 13px; border-radius: 999px;
+      border: 1px solid rgba(184, 150, 104, 0.38);
+      transform: translateY(-6px); opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+    }
+    .card:hover .img-badge { transform: translateY(0); opacity: 1; }
+
+    .card-body { padding: 28px; position: relative; z-index: 2; }
+    .card-meta {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--gold-dark); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .diet-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; position: relative; }
+    .diet-dot::after {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%;
+      border: 1.5px solid currentColor; opacity: 0.6;
+      animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .diet-veg { background: #2E7D32; color: #2E7D32; }
+    .diet-nonveg { background: #C62828; color: #C62828; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .card-body h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 10px; transition: color 0.3s; }
+    .card:hover .card-body h3 { color: var(--gold-dark); }
+    .card-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .card-link {
+      font-size: 0.92rem; font-weight: 600; color: var(--gold-dark);
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: gap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-link .arrow { display: inline-block; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-link:hover { gap: 10px; }
+    .card-link:hover .arrow { transform: translateX(4px); }
+
+    /* Guarantee Banner with Floating Icon & Staggered Pills */
+    .guarantee-banner {
+      margin-top: 58px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7F2E8 100%);
+      border: 1px solid rgba(184, 150, 104, 0.36);
+      border-radius: 24px;
+      padding: 50px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(30, 28, 26, 0.06);
+    }
+    .guarantee-banner::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 198, 155, 0.38), transparent 70%);
+      pointer-events: none;
+    }
+    .icon-badge {
+      width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 16px;
+      background: var(--gold-soft); color: var(--gold-dark);
+      display: grid; place-items: center; font-size: 1.45rem;
+      animation: floatBadge 3.5s ease-in-out infinite;
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+    .guarantee-banner h2 { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .pill-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .soft-pill {
+      background: #fff; border: 1px solid var(--border);
+      padding: 10px 20px; border-radius: 999px; font-size: 0.87rem; font-weight: 600;
+      opacity: 0; transform: translateY(16px) scale(0.94);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
+    }
+    .guarantee-banner.revealed .soft-pill { opacity: 1; transform: translateY(0) scale(1); }
+    .guarantee-banner.revealed .soft-pill:nth-child(1) { transition-delay: 120ms; }
+    .guarantee-banner.revealed .soft-pill:nth-child(2) { transition-delay: 220ms; }
+    .guarantee-banner.revealed .soft-pill:nth-child(3) { transition-delay: 320ms; }
+    .guarantee-banner.revealed .soft-pill:nth-child(4) { transition-delay: 420ms; }
+    .soft-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      border-color: var(--gold);
+      box-shadow: 0 10px 22px rgba(184, 150, 104, 0.22);
+      transition-delay: 0ms !important;
+    }
+
+    /* Footer & Closing Tagline in The Seasons Font */
+    footer { background: var(--sand); border-top: 1px solid var(--border); padding: 54px 0 40px; text-align: center; position: relative; z-index: 2; }
+    .footer-brand { justify-content: center; margin-bottom: 14px; }
+    .footer-brand .brand-logo { height: 78px; max-width: 240px; }
+    footer p { color: var(--muted); font-size: 0.9rem; margin-bottom: 6px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin: 18px 0; font-size: 0.92rem; font-weight: 500; }
+    .footer-links a { transition: color 0.25s; }
+    .footer-links a:hover { color: var(--gold-dark); }
+
+    .tagline-seasons {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(184, 150, 104, 0.28);
+      font-family: var(--seasons);
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, var(--gold-dark) 0%, var(--gold) 45%, #D9B682 55%, var(--gold-dark) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 6s linear infinite;
+    }
+
+    /* Scroll Reveal States */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(38px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0) scale(1); }
+
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .nav-inner { height: 82px; }
+      .brand-logo { height: 56px; max-width: 170px; }
+      .brand { font-size: 1.25rem; }
+      .nav-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links {
+        position: fixed; top: 82px; left: 0; right: 0; background: var(--bg);
+        border-bottom: 1px solid var(--border); flex-direction: column;
+        padding: 24px; gap: 16px; display: none;
+        animation: slideDown 0.3s ease;
+      }
+      .nav-links.open { display: flex; }
+      .cursor-glow { display: none; }
+      @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      [data-reveal], .soft-pill { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="gold-particles" id="goldParticles" aria-hidden="true"></div>
+  <div class="scroll-progress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img
+            src="./images/logo.jpeg"
+            alt="Hotel 11 Resort Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="brand-fallback">11</span>
+        </span>
+        <span>Hotel 11 Resort</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="service.html" class="active">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="btn-gold nav-cta">Book Now✦</a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">✦ Dining & Refreshments • Mansa</span>
+          <h1>Our <span class="gold-text">Food & Bar</span> Services</h1>
+          <p>Freshly Prepared Veg & Non-Veg Meals, Quality Alcohol & Chilled Drinks, and Delicious Snacks</p>
+          <div class="head-divider"></div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Veg Food -->
+          <article class="card" data-reveal data-delay="0" data-tilt>
+            <div class="card-img">
+              <img src="./images/veg-food.jpg" alt="Vegetarian Food" onerror="this.src='https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=80'" />
+              <span class="img-badge">100% Veg</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="diet-dot diet-veg"></span> PURE VEGETARIAN</div>
+              <h3>Veg Food</h3>
+              <p>Hygienically prepared vegetarian dishes including rich paneer gravies, dal makhani, seasonal curries, fresh tandoori rotis, and wholesome thalis for breakfast, lunch, and dinner.</p>
+              <a href="contact.html" class="card-link">Order Veg Menu <span class="arrow">→</span></a>
+            </div>
+          </article>
+
+          <!-- Non-Veg Food -->
+          <article class="card" data-reveal data-delay="120" data-tilt>
+            <div class="card-img">
+              <img src="./images/non-veg-food.jpg" alt="Non-Vegetarian Food" onerror="this.src='https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1000&q=80'" />
+              <span class="img-badge">Chef's Special</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="diet-dot diet-nonveg"></span> NON-VEGETARIAN SPECIALS</div>
+              <h3>Non-Veg Food</h3>
+              <p>Flavorful non-vegetarian delicacies cooked to order — from smoky tandoori chicken and butter chicken to spicy mutton curries and rich Punjabi main courses.</p>
+              <a href="contact.html" class="card-link">Order Non-Veg Menu <span class="arrow">→</span></a>
+            </div>
+          </article>
+
+          <!-- Alcohol & Drinks -->
+          <article class="card" data-reveal data-delay="180" data-tilt>
+            <div class="card-img">
+              <img src="./images/bar-drinks.jpg" alt="Alcohol and Drinks" onerror="this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80'" />
+              <span class="img-badge">Chilled Bar</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">BAR & BEVERAGES</div>
+              <h3>Alcohol & Drinks</h3>
+              <p>Unwind with our in-house bar featuring select whisky, rum, vodka, chilled beer, and refreshing non-alcoholic soft drinks, mocktails, and mixers.</p>
+              <a href="contact.html" class="card-link">Explore Bar & Drinks <span class="arrow">→</span></a>
+            </div>
+          </article>
+
+          <!-- Snacks -->
+          <article class="card" data-reveal data-delay="260" data-tilt>
+            <div class="card-img">
+              <img src="./images/snacks.jpg" alt="Snacks and Starters" onerror="this.src='https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=80'" />
+              <span class="img-badge">Served Hot</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">STARTERS & QUICK BITES</div>
+              <h3>Snacks</h3>
+              <p>Crispy veg and non-veg starters, paneer tikka, chilly chicken, French fries, pakoras, and sizzling platters — perfect for evening hangouts or pairing with drinks.</p>
+              <a href="contact.html" class="card-link">Order Snacks <span class="arrow">→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="guarantee-banner" data-reveal data-delay="120">
+          <div class="icon-badge">✦</div>
+          <h2>Fresh Ingredients & 24/7 Service</h2>
+          <p style="max-width: 640px; margin: 0 auto; color: var(--muted);">Every dish and drink is prepared fresh with strict kitchen hygiene and served hot in our dining space or directly to your table.</p>
+          <div class="pill-row">
+            <span class="soft-pill">✓ Pure Veg Food</span>
+            <span class="soft-pill">✓ Non-Veg Food</span>
+            <span class="soft-pill">✓ Alcohol & Drinks</span>
+            <span class="soft-pill">✓ Crispy Snacks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="index.html" class="brand footer-brand">
+        <span class="brand-logo-wrap">
+          <img
+            src="./images/logo.jpeg"
+            alt="Hotel 11 Resort Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="brand-fallback">11</span>
+        </span>
+        <span>Hotel 11 Resort</span>
+      </a>
+      <p>Near Ramditta Chowk, Mansa, Punjab • Open 24 Hours</p>
+      <p>+91 76960 87114 • +91 70095 24314 • Instagram: <a href="https://instagram.com/hotel11eleven" target="_blank" rel="noopener" style="color: var(--gold-dark); font-weight: 600;">@hotel11eleven</a></p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="service.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <p>© 2026 Hotel 11 Resort. All rights reserved.</p>
+      <div class="tagline-seasons" data-reveal>FEEL THE ELEGANCE, LIVE THE ELEGANCE</div>
+    </div>
+  </footer>
+
+  <script>
+    const bar = document.querySelector('.scroll-progress');
+    const nav = document.querySelector('.navbar');
+    const cursorGlow = document.getElementById('cursorGlow');
+
+    // Ambient Mouse Spotlight
+    window.addEventListener('mousemove', e => {
+      if (cursorGlow) {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      }
+    }, { passive: true });
+
+    // Subtle Floating Gold Particles
+    const particleWrap = document.getElementById('goldParticles');
+    if (particleWrap) {
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement('span');
+        const size = 3 + Math.random() * 5;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.animationDuration = (10 + Math.random() * 10) + 's';
+        dot.style.animationDelay = (Math.random() * 8) + 's';
+        particleWrap.appendChild(dot);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0) bar.style.width = (s / h) * 100 + '%';
+      nav.classList.toggle('scrolled', s > 20);
+    }, { passive: true });
+
+    document.querySelector('.nav-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.transitionDelay = (e.target.dataset.delay || 0) + 'ms';
+          e.target.classList.add('revealed');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+
+    // Smooth 3D tilt + cursor-tracking golden spotlight
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = e.clientX - r.left;
+        const py = e.clientY - r.top;
+        const x = px / r.width - 0.5;
+        const y = py / r.height - 0.5;
+        card.style.setProperty('--mx', `${px}px`);
+        card.style.setProperty('--my', `${py}px`);
+        card.style.transitionDelay = '0ms';
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>
