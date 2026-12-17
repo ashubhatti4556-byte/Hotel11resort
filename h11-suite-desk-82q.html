@@ -206,6 +206,16 @@
       color: #FAF8F4;
       font-weight: 600;
     }
+    .nav-badge {
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1E1C1A;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
 
     .side-foot {
       margin-top: auto;
@@ -279,9 +289,17 @@
     /* Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 18px;
       margin-bottom: 28px;
+    }
+    .stat-card-link {
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .stat-card-link:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
     }
     .stat-card {
       background: var(--card);
@@ -375,6 +393,134 @@
     .badge-Occupied  { background: var(--red-bg); color: var(--red); }
     .badge-Cleaning  { background: var(--amber-bg); color: var(--amber); }
     .badge-Reserved  { background: var(--blue-bg); color: var(--blue); }
+    .badge-Unread    { background: var(--amber-bg); color: var(--amber); }
+    .badge-Read      { background: var(--sand); color: var(--muted); }
+    .badge-Replied   { background: var(--green-bg); color: var(--green); }
+
+    /* Contact Messages */
+    .msg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill:hover { border-color: var(--gold); color: var(--text); }
+    .filter-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .messages-list {
+      display: grid;
+      gap: 14px;
+    }
+    .msg-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      background: #FCFBF8;
+      display: grid;
+      gap: 10px;
+      transition: border-color 0.25s;
+    }
+    .msg-card.unread {
+      border-color: rgba(184, 150, 104, 0.7);
+      background: #FFFDF8;
+    }
+    .msg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .msg-sender {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .msg-sender strong {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+    }
+    .msg-phone {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      text-decoration: none;
+    }
+    .msg-phone:hover { text-decoration: underline; }
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .msg-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .msg-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .msg-body {
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .msg-actions select {
+      width: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .msg-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      font-size: 0.92rem;
+    }
 
     .room-box select,
     .room-box input,
@@ -499,6 +645,10 @@
       <nav class="side-nav">
         <button class="side-btn active" data-tab="rooms">🏨 Rooms (101 – 109)</button>
         <button class="side-btn" data-tab="bookings">📋 Bookings &amp; Guests</button>
+        <button class="side-btn" data-tab="messages">
+          <span>💬 Contact Messages</span>
+          <span class="nav-badge" id="unreadBadge" style="display:none;">0</span>
+        </button>
         <button class="side-btn" data-tab="notes">🍽 Kitchen &amp; Bar Notes</button>
         <button class="side-btn" data-tab="security">🔒 Owner Security</button>
       </nav>
@@ -538,6 +688,10 @@
         <div class="stat-card">
           <span>Occupied Room Value</span>
           <strong id="statRevenue">₹0</strong>
+        </div>
+        <div class="stat-card stat-card-link" id="statMessagesCard" title="View Contact Messages">
+          <span>Contact Messages</span>
+          <strong id="statMessages">0</strong>
         </div>
       </section>
 
@@ -609,7 +763,26 @@
         </div>
       </section>
 
-      <!-- TAB 3: KITCHEN, BAR & STAFF NOTES -->
+      <!-- TAB 3: CONTACT MESSAGES -->
+      <section class="tab-panel" id="tab-messages">
+        <div class="card">
+          <div class="card-head">
+            <h2>Website Contact Messages</h2>
+            <div class="msg-controls">
+              <button class="filter-pill active" data-msg-filter="All">All</button>
+              <button class="filter-pill" data-msg-filter="Unread">Unread</button>
+              <button class="filter-pill" data-msg-filter="Read">Read</button>
+              <button class="filter-pill" data-msg-filter="Replied">Replied</button>
+              <button class="btn btn-outline btn-sm" id="markAllReadBtn">Mark All Read</button>
+              <button class="btn btn-outline btn-sm" id="exportMsgsCsvBtn">Export CSV</button>
+              <button class="btn btn-danger btn-sm" id="clearMsgsBtn">Clear All</button>
+            </div>
+          </div>
+          <div class="messages-list" id="messagesList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: KITCHEN, BAR & STAFF NOTES -->
       <section class="tab-panel" id="tab-notes">
         <div class="card">
           <div class="card-head">
@@ -678,14 +851,14 @@
     }, 1000);
 
     // Tab Navigation
+    function activateTab(tabName) {
+      document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    }
     document.querySelectorAll('.side-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      });
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
     });
+    document.getElementById('statMessagesCard').addEventListener('click', () => activateTab('messages'));
 
     // ============================================================
     // ROOMS 101–109 STATE
@@ -853,21 +1026,185 @@
     });
 
     // ============================================================
+    // CONTACT MESSAGES (FROM contact.html)
+    // ============================================================
+    const MESSAGES_KEY = 'h11_contact_messages';
+    let contactMessages = [];
+    let activeMessageFilter = 'All';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadMessages() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(MESSAGES_KEY) || '[]');
+        contactMessages = Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        contactMessages = [];
+      }
+    }
+
+    function saveMessages() {
+      localStorage.setItem(MESSAGES_KEY, JSON.stringify(contactMessages));
+      renderMessages();
+      renderStats();
+    }
+
+    function formatMessageDate(iso) {
+      if (!iso) return 'Just now';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return 'Just now';
+      return d.toLocaleString('en-IN', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function renderMessages() {
+      const container = document.getElementById('messagesList');
+      const filtered = activeMessageFilter === 'All'
+        ? contactMessages
+        : contactMessages.filter(m => (m.status || 'Unread') === activeMessageFilter);
+
+      if (!filtered.length) {
+        container.innerHTML = activeMessageFilter === 'All'
+          ? '<div class="msg-empty">No contact messages received yet. Inquiries submitted on the Contact Us page will appear here.</div>'
+          : `<div class="msg-empty">No ${escapeHtml(activeMessageFilter.toLowerCase())} messages.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(msg => {
+        const status = ['Unread', 'Read', 'Replied'].includes(msg.status) ? msg.status : 'Unread';
+        const interests = Array.isArray(msg.interests) ? msg.interests : [];
+        const tagsHtml = interests.length
+          ? `<div class="msg-tags">${interests.map(tag => `<span class="msg-tag">${escapeHtml(tag)}</span>`).join('')}</div>`
+          : '';
+
+        return `
+          <article class="msg-card ${status === 'Unread' ? 'unread' : ''}" data-msg-id="${escapeHtml(msg.id)}">
+            <div class="msg-head">
+              <div class="msg-sender">
+                <strong>${escapeHtml(msg.name || 'Guest')}</strong>
+                <a class="msg-phone" href="tel:${escapeHtml(msg.phone || '')}">${escapeHtml(msg.phone || '')}</a>
+              </div>
+              <div class="msg-meta">
+                <span>${escapeHtml(formatMessageDate(msg.createdAt))}</span>
+                <span class="badge badge-${status}">${status}</span>
+              </div>
+            </div>
+            ${tagsHtml}
+            <div class="msg-body">${escapeHtml(msg.message || '')}</div>
+            <div class="msg-actions">
+              <select data-msg-status="${escapeHtml(msg.id)}" aria-label="Message status">
+                <option value="Unread" ${status === 'Unread' ? 'selected' : ''}>Unread</option>
+                <option value="Read" ${status === 'Read' ? 'selected' : ''}>Read</option>
+                <option value="Replied" ${status === 'Replied' ? 'selected' : ''}>Replied</option>
+              </select>
+              <button class="btn btn-sm btn-danger" data-del-msg="${escapeHtml(msg.id)}">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-msg-status]').forEach(sel => {
+        sel.addEventListener('change', e => {
+          const item = contactMessages.find(m => m.id === e.target.dataset.msgStatus);
+          if (item) {
+            item.status = e.target.value;
+            saveMessages();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-del-msg]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const id = e.target.dataset.delMsg;
+          contactMessages = contactMessages.filter(m => m.id !== id);
+          saveMessages();
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-msg-filter]').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeMessageFilter = pill.dataset.msgFilter;
+        document.querySelectorAll('[data-msg-filter]').forEach(p => p.classList.toggle('active', p === pill));
+        renderMessages();
+      });
+    });
+
+    document.getElementById('markAllReadBtn').addEventListener('click', () => {
+      if (!contactMessages.length) return;
+      contactMessages = contactMessages.map(m => ({ ...m, status: (m.status === 'Replied') ? 'Replied' : 'Read' }));
+      saveMessages();
+    });
+
+    document.getElementById('clearMsgsBtn').addEventListener('click', () => {
+      if (!contactMessages.length) return;
+      if (!confirm('Delete all contact messages?')) return;
+      contactMessages = [];
+      saveMessages();
+    });
+
+    document.getElementById('exportMsgsCsvBtn').addEventListener('click', () => {
+      const rows = [['Date', 'Name', 'Phone', 'Interests', 'Message', 'Status']];
+      contactMessages.forEach(m => rows.push([
+        formatMessageDate(m.createdAt),
+        m.name || '',
+        m.phone || '',
+        Array.isArray(m.interests) ? m.interests.join('; ') : '',
+        m.message || '',
+        m.status || 'Unread'
+      ]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'hotel11-contact-messages.csv';
+      a.click();
+    });
+
+    window.addEventListener('storage', e => {
+      if (e.key === MESSAGES_KEY) {
+        loadMessages();
+        renderMessages();
+        renderStats();
+      }
+    });
+
+    // ============================================================
     // STATS
     // ============================================================
     function renderStats() {
       const available = rooms.filter(r => r.status === 'Available').length;
       const occupied = rooms.filter(r => r.status === 'Occupied');
       const rev = occupied.reduce((sum, r) => sum + (Number(r.rate) || 0), 0);
+      const unreadCount = contactMessages.filter(m => (m.status || 'Unread') === 'Unread').length;
 
       document.getElementById('statAvailable').textContent = available;
       document.getElementById('statOccupied').textContent = occupied.length;
       document.getElementById('statBookings').textContent = bookings.length;
       document.getElementById('statRevenue').textContent = '₹' + rev.toLocaleString('en-IN');
+      document.getElementById('statMessages').textContent = `${contactMessages.length}` + (unreadCount ? ` (${unreadCount} new)` : '');
+
+      const badge = document.getElementById('unreadBadge');
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount;
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
     }
 
+    loadMessages();
     renderRooms();
     renderBookings();
+    renderMessages();
     renderStats();
   </script>
 </body>

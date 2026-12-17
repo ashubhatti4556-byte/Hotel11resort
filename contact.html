@@ -779,11 +779,40 @@
       chip.addEventListener('click', () => chip.classList.toggle('selected'));
     });
 
-    // Contact form submit animation
+    // Contact form submit: save to localStorage for Admin Panel + show confirmation
+    const MESSAGES_KEY = 'h11_contact_messages';
     const contactForm = document.getElementById('contactForm');
     const contactSuccess = document.getElementById('contactSuccess');
     contactForm.addEventListener('submit', e => {
       e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const message = document.getElementById('cMsg').value.trim();
+      const interests = Array.from(document.querySelectorAll('#serviceChips .chip.selected'))
+        .map(chip => chip.textContent.trim())
+        .filter(Boolean);
+
+      if (!name || !phone || !message) return;
+
+      const entry = {
+        id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        name,
+        phone,
+        interests,
+        message,
+        createdAt: new Date().toISOString(),
+        status: 'Unread'
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(MESSAGES_KEY) || '[]');
+        const list = Array.isArray(existing) ? existing : [];
+        list.unshift(entry);
+        localStorage.setItem(MESSAGES_KEY, JSON.stringify(list));
+      } catch (err) {
+        console.error('Could not save contact message:', err);
+      }
+
       contactForm.style.display = 'none';
       contactSuccess.classList.add('show');
     });
